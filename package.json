@@ -1,7 +1,7 @@
 {
   "name": "@v0idd0/portcheck",
-  "version": "1.0.2",
-  "description": "portcheck — local port scanner for what is listening on :3000 and beyond. Shows PID, command, user, address, JSON or table output. Compare with lsof, ss, and netstat. Free forever from vøiddo.",
+  "version": "1.0.4",
+  "description": "List local listening TCP and UDP ports with the owning process (PID and command). Filter by port or range, table or JSON output. Reads /proc on Linux, uses lsof elsewhere.",
   "main": "src/index.js",
   "type": "module",
   "bin": {
@@ -11,39 +11,22 @@
     "test": "node test.js"
   },
   "keywords": [
-    "portcheck",
-    "local-port-scanner",
     "port",
-    "scan",
+    "ports",
     "tcp",
     "udp",
-    "network",
-    "network-debugging",
-    "ports",
-    "open-ports",
     "listening-ports",
-    "listening-sockets",
-    "port-3000",
-    "what-is-listening",
-    "kill-port",
-    "lsof-alternative",
-    "ss-alternative",
-    "netstat-alternative",
-    "port-debugger",
-    "socket-inspector",
+    "open-ports",
+    "network",
+    "lsof",
+    "netstat",
+    "sockets",
     "cli",
-    "devops",
-    "developer-tools",
-    "voiddo",
-    "port-scanner",
-    "network-tool",
-    "fingerprint",
-    "sysadmin",
-    "localhost"
+    "developer-tools"
   ],
   "author": "vøiddo <support@voiddo.com> (https://voiddo.com)",
   "license": "MIT",
-  "homepage": "https://tools.voiddo.com/portcheck/?ref=portcheck-npm",
+  "homepage": "https://tools.voiddo.com/portcheck/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/voidd0/portcheck.git"
@@ -62,8 +45,7 @@
     "bin",
     "src",
     "README.md",
-    "LICENSE",
-    "from-the-studio.md"
+    "LICENSE"
   ],
   "os": [
     "darwin",

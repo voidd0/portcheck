@@ -9,6 +9,22 @@ import { readFileSync, readdirSync, readlinkSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { platform } from 'node:os';
 
+function compactIpv6(full) {
+  const g = full.split(':').map((x) => x.replace(/^0+(?=.)/, ''));
+  let best = { at: -1, len: 0 };
+  for (let i = 0; i < g.length; ) {
+    if (g[i] !== '0') { i++; continue; }
+    let j = i;
+    while (j < g.length && g[j] === '0') j++;
+    if (j - i > best.len) best = { at: i, len: j - i };
+    i = j;
+  }
+  if (best.len < 2) return g.join(':');
+  const head = g.slice(0, best.at).join(':');
+  const tail = g.slice(best.at + best.len).join(':');
+  return head + '::' + tail;
+}
+
 function hexAddrToIpPort(hex) {
   // Linux /proc format: AABBCCDD:PORT — AABBCCDD is little-endian.
   const [addrHex, portHex] = hex.split(':');
@@ -27,7 +43,7 @@ function hexAddrToIpPort(hex) {
       const reversed = chunk.match(/.{2}/g).reverse().join('');
       groups.push(reversed.slice(0, 4) + ':' + reversed.slice(4, 8));
     }
-    ip = '[' + groups.join(':') + ']';
+    ip = '[' + compactIpv6(groups.join(':')) + ']';
   }
   return { ip, port };
 }
