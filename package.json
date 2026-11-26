@@ -5,7 +5,7 @@
   "main": "src/index.js",
   "type": "module",
   "bin": {
-    "portcheck": "./bin/portcheck.js"
+    "portcheck": "bin/portcheck.js"
   },
   "scripts": {
     "test": "node test.js"
