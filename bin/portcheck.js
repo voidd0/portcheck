@@ -6,22 +6,24 @@ import { list, filterRange, format } from '../src/index.js';
 const args = process.argv.slice(2);
 
 function help() {
-  console.log(`
-portcheck — list listening tcp/udp ports + owning processes.
+  console.log(`portcheck: list listening TCP and UDP ports and the process that owns each
 
-  portcheck                    list all listening ports
-  portcheck 8080               filter to a single port
-  portcheck 8000-9000          filter to a range
-  portcheck --json [range]     json output
-  portcheck -h, --help         show this
+Usage:
+  portcheck                  list all listening ports
+  portcheck 8080             show one port
+  portcheck 8000-9000        show a range of ports
+  portcheck --json [range]   print JSON
+  portcheck -V, --version    print the version
+  portcheck -h, --help       show this help
 
-linux: reads /proc directly. macos/bsd: shells out to lsof.
+On Linux it reads /proc. On macOS and BSD it runs lsof.
 
-examples:
+Examples:
   portcheck
   portcheck 80-443
   portcheck --json | jq '.[] | select(.command == "node")'
-`);
+
+Docs and issues: https://github.com/voidd0/portcheck`);
 }
 
 if (args.includes('-h') || args.includes('--help')) {

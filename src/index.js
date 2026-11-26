@@ -1,10 +1,3 @@
-// portcheck — list listening ports + owning processes.
-//
-// Linux: parse /proc/net/tcp + /proc/net/tcp6 + /proc/net/udp + /proc/net/udp6
-//        and walk /proc/<pid>/fd/* sockets to map inode -> pid.
-// macOS / BSD / Windows: shell out to `lsof -nP -iTCP -sTCP:LISTEN -iUDP`
-//        and parse the columns.
-
 import { readFileSync, readdirSync, readlinkSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { platform } from 'node:os';
@@ -26,7 +19,7 @@ function compactIpv6(full) {
 }
 
 function hexAddrToIpPort(hex) {
-  // Linux /proc format: AABBCCDD:PORT — AABBCCDD is little-endian.
+  // Linux /proc format: AABBCCDD:PORT, where AABBCCDD is little-endian.
   const [addrHex, portHex] = hex.split(':');
   const port = parseInt(portHex, 16);
   let ip;
@@ -36,7 +29,7 @@ function hexAddrToIpPort(hex) {
     for (let i = 6; i >= 0; i -= 2) bytes.push(parseInt(addrHex.slice(i, i + 2), 16));
     ip = bytes.join('.');
   } else {
-    // IPv6 — chunks reversed by 32-bit groups, but 32-bit chunk endianness too
+    // IPv6: chunks reversed by 32-bit groups, but 32-bit chunk endianness too
     const groups = [];
     for (let i = 0; i < 32; i += 8) {
       const chunk = addrHex.slice(i, i + 8);

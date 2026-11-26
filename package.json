@@ -1,7 +1,7 @@
 {
   "name": "@v0idd0/portcheck",
-  "version": "1.0.4",
-  "description": "List local listening TCP and UDP ports with the owning process (PID and command). Filter by port or range, table or JSON output. Reads /proc on Linux, uses lsof elsewhere.",
+  "version": "1.0.5",
+  "description": "Lists the TCP and UDP ports your machine is listening on, with the owning process. Filter by port or range, print a table or JSON. Reads /proc on Linux, uses lsof elsewhere.",
   "main": "src/index.js",
   "type": "module",
   "bin": {
@@ -19,27 +19,24 @@
     "open-ports",
     "network",
     "lsof",
-    "netstat",
     "sockets",
-    "cli",
-    "developer-tools"
+    "cli"
   ],
   "author": "vøiddo <support@voiddo.com> (https://voiddo.com)",
   "license": "MIT",
-  "homepage": "https://tools.voiddo.com/portcheck/",
+  "homepage": "https://voiddo.com/packages/#portcheck",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/voidd0/portcheck.git"
   },
   "bugs": {
-    "url": "https://github.com/voidd0/portcheck/issues",
-    "email": "support@voiddo.com"
+    "url": "https://github.com/voidd0/portcheck/issues"
   },
   "publishConfig": {
     "access": "public"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=18"
   },
   "files": [
     "bin",
@@ -51,9 +48,5 @@
     "darwin",
     "linux",
     "win32"
-  ],
-  "funding": {
-    "type": "individual",
-    "url": "https://voiddo.com/contact/"
-  }
+  ]
 }
